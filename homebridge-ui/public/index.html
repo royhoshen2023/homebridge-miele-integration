@@ -1,0 +1,80 @@
+<div class="card card-body mb-3" id="miele-signin">
+  <h5 class="card-title">Sign in with Miele</h5>
+  <p id="miele-status" class="mb-2 text-muted">Checking…</p>
+  <ol class="mb-3 ps-3">
+    <li>Enter your Client ID and Client Secret below and press <b>Save</b> once.</li>
+    <li>Press <b>Open Miele sign-in</b>. Sign in with your Miele app account and allow access to your appliances.</li>
+    <li>Miele then sends your browser to an address starting with <code id="miele-redirect">https://localhost</code>.
+      The page will not load; that is expected. Copy the whole address from the address bar.</li>
+    <li>Paste it here and press <b>Finish sign-in</b>.</li>
+  </ol>
+  <button type="button" class="btn btn-primary mb-3" id="miele-open">Open Miele sign-in</button>
+  <div class="input-group mb-2">
+    <input type="text" class="form-control" id="miele-pasted" placeholder="https://localhost/miele-callback?code=…&amp;state=…" autocomplete="off">
+    <button type="button" class="btn btn-success" id="miele-finish">Finish sign-in</button>
+  </div>
+  <ul id="miele-appliances" class="mb-0"></ul>
+</div>
+
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+
+  async function currentConfig() {
+    const [config] = await homebridge.getPluginConfig();
+    return config ?? {};
+  }
+
+  async function showStatus() {
+    const config = await currentConfig();
+    $('miele-redirect').textContent = config.redirectUri || 'https://localhost/miele-callback';
+    try {
+      const status = await homebridge.request('/status', { clientId: config.clientId });
+      $('miele-status').textContent = status.signedIn
+        ? `Signed in${status.savedAt ? ` (tokens saved ${new Date(status.savedAt).toLocaleString()})` : ''}. Sign in again only if the log asks you to.`
+        : 'Not signed in yet.';
+    } catch (e) {
+      $('miele-status').textContent = e.message;
+    }
+  }
+
+  $('miele-open').addEventListener('click', async () => {
+    try {
+      const config = await currentConfig();
+      const { url } = await homebridge.request('/start', config);
+      window.open(url, '_blank', 'noopener');
+    } catch (e) {
+      homebridge.toast.error(e.message, 'Miele');
+    }
+  });
+
+  $('miele-finish').addEventListener('click', async () => {
+    homebridge.showSpinner();
+    try {
+      const config = await currentConfig();
+      const result = await homebridge.request('/finish', { ...config, pasted: $('miele-pasted').value });
+      $('miele-pasted').value = '';
+      const list = $('miele-appliances');
+      list.replaceChildren();
+      for (const a of result.appliances ?? []) {
+        const li = document.createElement('li');
+        li.textContent = `${a.name} (${a.type}, ${a.id})`;
+        list.appendChild(li);
+      }
+      if (result.warning) {
+        homebridge.toast.warning(result.warning, 'Miele');
+      } else {
+        homebridge.toast.success(`Signed in. ${result.appliances.length} appliance(s) found. The plugin picks this up within 30 seconds.`, 'Miele');
+      }
+      await showStatus();
+    } catch (e) {
+      homebridge.toast.error(e.message, 'Miele sign-in failed');
+    } finally {
+      homebridge.hideSpinner();
+    }
+  });
+
+  homebridge.showSchemaForm();
+  await showStatus();
+})();
+</script>

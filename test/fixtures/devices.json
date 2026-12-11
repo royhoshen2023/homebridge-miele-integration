@@ -1,0 +1,125 @@
+{
+  "000111222333": {
+    "ident": {
+      "type": { "key_localized": "Device type", "value_raw": 1, "value_localized": "Washing machine" },
+      "deviceName": "Laundry",
+      "protocolVersion": 4,
+      "deviceIdentLabel": { "fabNumber": "000111222333", "fabIndex": "64", "techType": "WWV980", "matNumber": "11530100", "swids": ["5422"] },
+      "xkmIdentLabel": { "techType": "EK057", "releaseVersion": "08.32" }
+    },
+    "state": {
+      "ProgramID": { "value_raw": 1, "value_localized": "Cottons", "key_localized": "Program name" },
+      "status": { "value_raw": 5, "value_localized": "In use", "key_localized": "status" },
+      "programType": { "value_raw": 1, "value_localized": "Own programme", "key_localized": "Program type" },
+      "programPhase": { "value_raw": 260, "value_localized": "Main wash", "key_localized": "Program phase" },
+      "remainingTime": [1, 12],
+      "startTime": [0, 0],
+      "targetTemperature": [{ "value_raw": 4000, "value_localized": 40.0, "unit": "Celsius" }],
+      "temperature": [{ "value_raw": -32768, "value_localized": null, "unit": "Celsius" }],
+      "signalInfo": false,
+      "signalFailure": false,
+      "signalDoor": false,
+      "remoteEnable": { "fullRemoteControl": true, "smartGrid": false, "mobileStart": true },
+      "elapsedTime": [0, 23],
+      "spinningSpeed": { "unit": "rpm", "value_raw": 1400, "value_localized": "1400", "key_localized": "Spin speed" },
+      "batteryLevel": null
+    }
+  },
+  "000444555666": {
+    "ident": {
+      "type": { "key_localized": "Device type", "value_raw": 21, "value_localized": "Fridge freezer" },
+      "deviceName": "",
+      "deviceIdentLabel": { "fabNumber": "000444555666", "techType": "KFN 4795 DD" },
+      "xkmIdentLabel": { "techType": "EK042", "releaseVersion": "31.17" }
+    },
+    "state": {
+      "ProgramID": { "value_raw": 0, "value_localized": "", "key_localized": "Program name" },
+      "status": { "value_raw": 5, "value_localized": "In use", "key_localized": "status" },
+      "programPhase": { "value_raw": 0, "value_localized": "", "key_localized": "Program phase" },
+      "remainingTime": [0, 0],
+      "temperature": [
+        { "value_raw": 400, "value_localized": 4.0, "unit": "Celsius" },
+        { "value_raw": -1800, "value_localized": -18.0, "unit": "Celsius" },
+        { "value_raw": -32768, "value_localized": null, "unit": "Celsius" }
+      ],
+      "targetTemperature": [
+        { "value_raw": 400, "value_localized": 4.0, "unit": "Celsius" },
+        { "value_raw": -1800, "value_localized": -18.0, "unit": "Celsius" }
+      ],
+      "signalInfo": false,
+      "signalFailure": false,
+      "signalDoor": true,
+      "batteryLevel": null
+    }
+  },
+  "000777888999": {
+    "ident": {
+      "type": { "key_localized": "Device type", "value_raw": 12, "value_localized": "Oven" },
+      "deviceName": "Oven",
+      "deviceIdentLabel": { "fabNumber": "000777888999", "techType": "H7860BP" },
+      "xkmIdentLabel": { "techType": "EK037", "releaseVersion": "03.81" }
+    },
+    "state": {
+      "ProgramID": { "value_raw": 13, "value_localized": "Fan plus", "key_localized": "Program name" },
+      "status": { "value_raw": 5, "value_localized": "In use", "key_localized": "status" },
+      "programPhase": { "value_raw": 3073, "value_localized": "Heating-up phase", "key_localized": "Program phase" },
+      "remainingTime": [0, 0],
+      "temperature": [{ "value_raw": 17550, "value_localized": 175.5, "unit": "Celsius" }],
+      "targetTemperature": [{ "value_raw": 18000, "value_localized": 180.0, "unit": "Celsius" }],
+      "coreTemperature": [{ "value_raw": 2200, "value_localized": 22.0, "unit": "Celsius" }],
+      "signalInfo": false,
+      "signalFailure": false,
+      "signalDoor": false,
+      "light": 1,
+      "batteryLevel": null
+    }
+  },
+  "000123123123": {
+    "ident": {
+      "type": { "key_localized": "Device type", "value_raw": 7, "value_localized": "Dishwasher" },
+      "deviceName": "",
+      "deviceIdentLabel": { "fabNumber": "000123123123", "techType": "G7310" },
+      "xkmIdentLabel": { "techType": "EK039", "releaseVersion": "02.72" }
+    },
+    "state": {
+      "ProgramID": { "value_raw": 0, "value_localized": "", "key_localized": "Program name" },
+      "status": { "value_raw": 255, "value_localized": "Not connected", "key_localized": "status" },
+      "remainingTime": [0, 0],
+      "temperature": [],
+      "signalInfo": false,
+      "signalFailure": false,
+      "signalDoor": null,
+      "batteryLevel": null
+    }
+  },
+  "000321321321": {
+    "ident": {
+      "type": { "key_localized": "Device type", "value_raw": 23, "value_localized": "Robot vacuum cleaner" },
+      "deviceName": "Scout",
+      "deviceIdentLabel": { "fabNumber": "000321321321", "techType": "RX3" },
+      "xkmIdentLabel": { "techType": "", "releaseVersion": "" }
+    },
+    "state": {
+      "ProgramID": { "value_raw": 1, "value_localized": "Auto", "key_localized": "Program name" },
+      "status": { "value_raw": 6, "value_localized": "Pause", "key_localized": "status" },
+      "remainingTime": [0, 0],
+      "signalInfo": false,
+      "signalFailure": true,
+      "batteryLevel": 15
+    }
+  },
+  "000654654654": {
+    "ident": {
+      "type": { "key_localized": "Device type", "value_raw": 18, "value_localized": "Cooker Hood" },
+      "deviceName": "",
+      "deviceIdentLabel": { "fabNumber": "000654654654", "techType": "DA 6698 W" },
+      "xkmIdentLabel": { "techType": "EK039W", "releaseVersion": "02.72" }
+    },
+    "state": {
+      "status": { "value_raw": 2, "value_localized": "On", "key_localized": "status" },
+      "ventilationStep": { "value_raw": 2, "value_localized": "2", "key_localized": "Fan level" },
+      "signalInfo": false,
+      "signalFailure": false
+    }
+  }
+}

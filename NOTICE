@@ -1,0 +1,11 @@
+homebridge-miele-integration
+
+This plugin is an independent TypeScript implementation. Its use of the Miele 3rd Party
+API (endpoints, OAuth2 providers, event stream handling) follows pymiele
+(https://github.com/astrandb/pymiele, MIT License, Copyright (c) Åke Strandberg), and its
+appliance types, status codes and per-appliance feature lists follow Home Assistant's Miele
+integration (https://github.com/home-assistant/core/tree/dev/homeassistant/components/miele,
+Apache License 2.0, Copyright the Home Assistant authors).
+
+Miele is a trademark of Miele & Cie. KG. This project is not affiliated with or endorsed by
+Miele.
