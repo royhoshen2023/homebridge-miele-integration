@@ -57,16 +57,18 @@ restart Homebridge.
 
 ### 3. Sign in with Miele
 
-1. Open the plugin's **Settings**. Enter the Client ID and Client Secret and press **Save**.
-2. Open the settings again and press **Open Miele sign-in**. Sign in with your Miele app account and
-   allow access to your appliances.
+1. Open the plugin's **Settings**. Enter the Client ID and Client Secret in the **Sign in with Miele**
+   card.
+2. Press **Open Miele sign-in**. Sign in with your Miele app account and allow access to your
+   appliances.
 3. Miele then sends your browser to `https://localhost/miele-callback?code=…`. That page will not
    load; that is expected. Copy the whole address from the address bar.
-4. Paste it into the settings and press **Finish sign-in**. The settings list the appliances found.
+4. Paste it into the settings and press **Finish sign-in**. The settings list the appliances found
+   and save your keys.
+5. Restart Homebridge. Your appliances appear in the Home app.
 
-The plugin picks up the sign-in within 30 seconds; no restart is needed. Your Miele password is
-entered only on Miele's own page. The tokens are saved in the Homebridge storage folder in
-`miele-integration/tokens.json`, readable only by the user Homebridge runs as.
+Your Miele password is entered only on Miele's own page. The tokens are saved in the Homebridge
+storage folder in `miele-integration/tokens.json`, readable only by the user Homebridge runs as.
 
 If the log later says `Miele sign-in is no longer valid`, repeat step 3.
 
