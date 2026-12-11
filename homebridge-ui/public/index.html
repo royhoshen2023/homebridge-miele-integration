@@ -2,7 +2,9 @@
   <h5 class="card-title">Sign in with Miele</h5>
   <p id="miele-status" class="mb-2 text-muted">Checking…</p>
   <ol class="mb-3 ps-3">
-    <li>Enter your Client ID and Client Secret below and press <b>Save</b> once.</li>
+    <li>Enter your Client ID and Client Secret below and press <b>Save</b> once.
+      If there are no fields below, add <code>"clientId"</code> and <code>"clientSecret"</code> to this plugin's
+      <b>JSON Config</b> instead (in the plugin's ⋮ menu).</li>
     <li>Press <b>Open Miele sign-in</b>. Sign in with your Miele app account and allow access to your appliances.</li>
     <li>Miele then sends your browser to an address starting with <code id="miele-redirect">https://localhost</code>.
       The page will not load; that is expected. Copy the whole address from the address bar.</li>
@@ -74,7 +76,10 @@
     }
   });
 
+  // Ask for the settings form now and again once the Homebridge UI says it is ready:
+  // some versions ignore the request when it arrives before 'ready'.
   homebridge.showSchemaForm();
+  homebridge.addEventListener('ready', () => homebridge.showSchemaForm());
   await showStatus();
 })();
 </script>
