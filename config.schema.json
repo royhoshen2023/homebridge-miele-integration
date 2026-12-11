@@ -3,12 +3,12 @@
   "pluginType": "platform",
   "singular": true,
   "customUi": true,
-  "headerDisplay": "Monitor Miele appliances in HomeKit through the Miele 3rd Party API. Get a Client ID and Client Secret from [Miele's developer site](https://www.miele.com/f/com/en/register_api.aspx), save them here, then use **Sign in with Miele** below.",
+  "headerDisplay": "Monitor Miele appliances in HomeKit through the Miele 3rd Party API. Get a Client ID and Client Secret from [Miele's developer site](https://www.miele.com/f/com/en/register_api.aspx), enter them in **Sign in with Miele** below and sign in.",
   "footerDisplay": "The plugin only reads appliance state. It cannot start, stop or change appliances.",
   "strictValidation": false,
   "schema": {
     "type": "object",
-    "required": ["name", "clientId", "clientSecret"],
+    "required": ["name"],
     "additionalProperties": false,
     "properties": {
       "name": {
@@ -87,8 +87,6 @@
   },
   "layout": [
     "name",
-    "clientId",
-    "clientSecret",
     {
       "type": "fieldset",
       "title": "HomeKit",
