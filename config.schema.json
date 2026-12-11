@@ -1,0 +1,106 @@
+{
+  "pluginAlias": "MieleAppliances",
+  "pluginType": "platform",
+  "singular": true,
+  "customUi": true,
+  "headerDisplay": "Monitor Miele appliances in HomeKit through the Miele 3rd Party API. Get a Client ID and Client Secret from [Miele's developer site](https://www.miele.com/f/com/en/register_api.aspx), save them here, then use **Sign in with Miele** below.",
+  "footerDisplay": "The plugin only reads appliance state. It cannot start, stop or change appliances.",
+  "strictValidation": false,
+  "schema": {
+    "type": "object",
+    "required": ["name", "clientId", "clientSecret"],
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Miele"
+      },
+      "clientId": {
+        "title": "Client ID",
+        "type": "string",
+        "description": "From the e-mail Miele sends after you register on its developer site."
+      },
+      "clientSecret": {
+        "title": "Client Secret",
+        "type": "string"
+      },
+      "language": {
+        "title": "Language of program and status names",
+        "type": "string",
+        "default": "en",
+        "oneOf": [
+          { "title": "English", "enum": ["en"] },
+          { "title": "Deutsch", "enum": ["de"] },
+          { "title": "Français", "enum": ["fr"] },
+          { "title": "Italiano", "enum": ["it"] },
+          { "title": "Nederlands", "enum": ["nl"] },
+          { "title": "Español", "enum": ["es"] }
+        ]
+      },
+      "finishedSensor": {
+        "title": "Add a \"Finished\" sensor to washers, dryers, dishwashers and ovens",
+        "description": "An occupancy sensor that turns on when a program ends, so the Home app can notify you.",
+        "type": "boolean",
+        "default": true
+      },
+      "doorSensor": {
+        "title": "Add a door sensor where the appliance reports one",
+        "type": "boolean",
+        "default": true
+      },
+      "ovenTemperature": {
+        "title": "Show oven temperatures",
+        "type": "boolean",
+        "default": true
+      },
+      "exclude": {
+        "title": "Appliances to leave out",
+        "description": "Serial numbers (fab numbers), as shown in the Homebridge log.",
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "refreshMinutes": {
+        "title": "Full refresh interval (minutes)",
+        "description": "Changes arrive instantly over Miele's event stream. This is a safety net.",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 60
+      },
+      "provider": {
+        "title": "Miele sign-in server",
+        "type": "string",
+        "default": "miele-iot",
+        "oneOf": [
+          { "title": "Current (auth.domestic.miele-iot.com)", "enum": ["miele-iot"] },
+          { "title": "Legacy (api.mcs3.miele.com)", "enum": ["legacy"] }
+        ]
+      },
+      "redirectUri": {
+        "title": "Redirect URI",
+        "description": "Where Miele sends your browser after you sign in. Change it only if Miele asks for a specific one.",
+        "type": "string",
+        "default": "https://localhost/miele-callback"
+      }
+    }
+  },
+  "layout": [
+    "name",
+    "clientId",
+    "clientSecret",
+    {
+      "type": "fieldset",
+      "title": "HomeKit",
+      "expandable": true,
+      "items": ["finishedSensor", "doorSensor", "ovenTemperature", "language",
+        { "key": "exclude", "type": "array", "items": [{ "key": "exclude[]", "title": "Serial number" }] }]
+    },
+    {
+      "type": "fieldset",
+      "title": "Advanced",
+      "expandable": true,
+      "items": ["refreshMinutes", "provider", "redirectUri"]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "homebridge-miele-integration",
+  "displayName": "Miele Appliances",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monitor Miele home appliances in HomeKit through the Miele 3rd Party API, following Home Assistant's Miele integration and pymiele.",
+  "author": "royhoshen2023",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/royhoshen2023/homebridge-miele-integration#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/royhoshen2023/homebridge-miele-integration.git"
+  },
+  "bugs": {
+    "url": "https://github.com/royhoshen2023/homebridge-miele-integration/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "miele",
+    "miele@home",
+    "washing-machine",
+    "dishwasher",
+    "dryer",
+    "oven",
+    "fridge"
+  ],
+  "main": "dist/index.js",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "prepare": "npm run build",
+    "lint": "eslint . --max-warnings=0",
+    "prepublishOnly": "npm run lint && npm run build",
+    "watch": "npm run build && npm link && nodemon",
+    "test": "rimraf ./dist-test && tsc -p tsconfig.test.json && node --test --test-concurrency=1 \"dist-test/test/unit/*.test.js\""
+  },
+  "dependencies": {
+    "@homebridge/plugin-ui-utils": "^2.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "eslint": "^10.9.0",
+    "homebridge": "^2.4.0",
+    "nodemon": "^3.1.14",
+    "rimraf": "^6.1.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0"
+  }
+}
